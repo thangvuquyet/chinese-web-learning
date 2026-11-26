@@ -504,7 +504,7 @@ Ví dụ: 女儿长得很像妈妈 → *Nǚ'ér zhǎng de hěn xiàng māma.* C�
 
 ## 10. Hướng dẫn dùng app TOEIC "Pawlish" (Huyền Anh Hoàng & Quyết Thắng Vũ)
 
-App luyện TOEIC Listening & Reading cho **cả hai vợ chồng**, mục tiêu chung **800–900**. **Huyền Anh Hoàng** đi cùng bé mèo cam, **Quyết Thắng Vũ** đi cùng bé chó Shiba (vẽ riêng, có 6 biểu cảm và biết cử động). Mỗi người có hồ sơ, lộ trình và điểm dự đoán riêng. Hồ sơ cũ tên "Mèo", "Chó" tự đổi sang tên mới.
+App luyện TOEIC Listening & Reading cho **cả hai vợ chồng**, mục tiêu chung **800–900**. **Huyền Anh Hoàng** đi cùng bé mèo cam, **Quyết Thắng Vũ** đi cùng bé chó beagle tai cụp ba màu (hai bé vẽ khác hẳn nhau, mỗi bé có 6 biểu cảm và biết cử động). Mỗi người có hồ sơ, lộ trình và điểm dự đoán riêng. Hồ sơ cũ tên "Mèo", "Chó" tự đổi sang tên mới.
 
 ### 10.1 Mở app
 
@@ -524,6 +524,8 @@ Trang **Hôm nay** tự xếp kế hoạch dựa trên dữ liệu của từng 
 5. **Phát âm cùng AI:** đọc 5 câu, đạt từ 80 điểm.
 6. **Cuối tuần:** một đề rút gọn để đo tiến bộ.
 
+**Rời bài đang làm** (nút X hoặc nút Back của trình duyệt): app hỏi lại trước khi thoát. Chỉ câu đã trả lời được lưu; từ mới chưa được hỏi chưa tính là đã học. Lời chào dùng tên gọi, không kèm họ tên đầy đủ.
+
 Thêm vào đó có 3 nhiệm vụ mỗi ngày (+10 XP mỗi nhiệm vụ), chuỗi ngày học, thẻ đóng băng (giữ chuỗi khi lỡ một ngày, được tặng thêm sau mỗi 7 ngày) và huy hiệu.
 
 ### 10.3 Nội dung có trong app
@@ -537,16 +539,18 @@ Thêm vào đó có 3 nhiệm vụ mỗi ngày (+10 XP mỗi nhiệm vụ), chu�
 | Part 2 | 114 câu | Có giải thích bẫy lặp âm, trả lời gián tiếp |
 | Part 3 | 36 hội thoại (108 câu) | Có hội thoại 3 người, câu hàm ý, câu biểu đồ |
 | Part 4 | 27 bài nói (81 câu) | Thông báo, tin nhắn thoại, quảng cáo, bản tin, hướng dẫn tham quan |
-| Part 5 | 252 câu viết tay + khoảng 940 câu sinh từ câu ví dụ | Câu sinh tự động dùng để luyện từ vựng, trong đề chỉ chiếm phần nhỏ |
+| Part 5 | 252 câu viết tay + khoảng 940 câu sinh từ câu ví dụ | Câu sinh tự động dùng để luyện từ vựng, đáp án nhiễu dễ hơn đề thật; trong một đề đầy đủ có thể chiếm gần một nửa Part 5 |
 | Part 6 | 12 đoạn (48 câu) | Mỗi đoạn có 1 câu chèn câu |
 | Part 7 | 22 đoạn đơn, 6 đoạn kép, 6 đoạn ba (123 câu) | Email, quảng cáo, tin nhắn, bài báo, trang web, hóa đơn; có câu chèn câu, câu đồng nghĩa, câu nối thông tin nhiều văn bản |
 | Luyện nói | 8 đoạn đọc to, 12 câu hỏi trả lời, 47 âm IPA | Cặp từ tối thiểu, mẹo cho người Việt |
 
 ### 10.4 Thi thử và điểm dự đoán
 
-- **Loại đề:** đầy đủ (200 câu, đúng cấu trúc 6/25/39/30/30/16/54), rút gọn (khoảng 90 câu), chỉ Listening, chỉ Reading, kiểm tra đầu vào (40 câu), và **bộ 20 đề đánh số**. Mỗi lần làm, app ưu tiên câu bạn chưa gặp nên đề thay đổi.
+- **Loại đề:** đầy đủ (200 câu, đúng cấu trúc 6/25/39/30/30/16/54), rút gọn (khoảng 90 câu), chỉ Listening, chỉ Reading, kiểm tra đầu vào (40 câu), và **bộ 20 đề đánh số**. Mỗi lần làm, app ưu tiên câu bạn chưa gặp. Kho Part 1, 3, 4, 6, 7 hiện chỉ đủ khoảng 2 đề đầy đủ không lặp, từ đề thứ ba sẽ gặp lại câu cũ.
 - **Chế độ "Như thi thật":** phần nghe tự chạy liền mạch như băng thật (đọc số câu, 5 giây chờ ở Part 1–2, 8 giây cho mỗi câu Part 3–4, 12 giây với câu biểu đồ), không tua lại; Reading đếm ngược và tự nộp khi hết giờ.
 - **Chế độ "Luyện thi":** được dừng, nghe lại từng bài, chuyển qua lại.
+- **Điều kiện tính điểm:** phải trả lời ít nhất một nửa số câu. Nộp ít hơn thì chỉ xem lại đáp án: không quy đổi điểm, không XP, không tính chuỗi ngày, không đặt mức xuất phát. Câu bỏ trống không vào Sổ lỗi sai.
+- **Đề đang làm dở** được nhắc ngay trên trang Hôm nay và trang Thi thử.
 - **Sau khi nộp:** điểm 10–990, màu chứng chỉ, CEFR, kết quả từng Part so với mức cần cho mục tiêu, dạng câu yếu nhất, xem lại từng câu kèm lời thoại và giải thích. Câu sai tự vào **Sổ lỗi sai**.
 - **Điểm dự đoán** trên trang chủ tính từ 80 câu gần nhất mỗi Part, quy đổi theo bảng ước lượng. **ETS không công bố bảng quy đổi chính thức**, nên đây là ước tính (có ghi ± sai số), chỉ dùng để theo dõi xu hướng. Bài đầu vào làm mức xuất phát.
 
@@ -561,7 +565,7 @@ Thêm vào đó có 3 nhiệm vụ mỗi ngày (+10 XP mỗi nhiệm vụ), chu�
 - **AI nhận xét bài nói bằng Claude (tùy chọn):** vào Cài đặt, dán API key Claude của riêng bạn (tạo ở console.anthropic.com, tính phí theo lượt). App sẽ sửa từng lỗi ngữ pháp, chấm 4 tiêu chí và viết lại câu trả lời ở mức B2–C1 giữ ý của bạn. Key chỉ lưu trong trình duyệt; lời nói (dạng chữ) được gửi tới Anthropic. Không có key thì các phần khác vẫn chạy đầy đủ.
 - **Giới hạn:** nhận dạng có ngữ cảnh nên đôi khi "đoán đúng" dù đọc chưa chuẩn; chưa chấm ngữ điệu và trọng âm câu. Cần Internet. Trên điện thoại không ghi âm song song được nên không có điểm trôi chảy chi tiết.
 
-### 10.6 Đôi ta: học cùng nhau
+### 10.6 Cùng nhau: hai người học chung
 
 - **Cùng một máy:** bấm vào hồ sơ ở góc trên trái (hoặc ảnh đại diện) → **Đổi người học**.
 - **Hai máy khác nhau:** vào **Cùng nhau** → **Tạo link tiến độ** → gửi link qua Zalo/Messenger. Người kia mở link là app cập nhật tiến độ của bạn (kèm lời nhắn chưa gửi). Link chỉ chứa số liệu tóm tắt (XP, chuỗi ngày, điểm dự đoán, số từ, điểm đề), không có dữ liệu cá nhân khác.
