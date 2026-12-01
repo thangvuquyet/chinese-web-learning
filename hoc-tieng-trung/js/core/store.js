@@ -14,7 +14,7 @@ const Store = (() => {
       order: [],
       active: null,
       settings: { rate: 0.85, voice: '', sound: true, motion: true, unlockAll: false, autoplay: true, showPy: true, showHv: true, navMini: false, clips: true, theme: 'auto', speakEx: true, speakOff: 0 },
-      custom: []
+      custom: [], removed: {}, alias: {}
     };
   }
   function blankProfile(name, avatar, color) {
@@ -26,8 +26,16 @@ const Store = (() => {
       goal: 40,
       nodes: {}, cards: {}, grammar: {}, exams: [], checks: {},
       stats: { ans: 0, ok: 0, lessons: 0, reviews: 0, speak: 0, perfect: 0, tones: 0 },
-      badges: {}, testOut: {}, daily: {}, miss: {}
+      badges: {}, testOut: {}, daily: {}, miss: {}, fixed: {}
     };
+  }
+  function fill(p) {
+    if (p.name === 'Huyền Anh') p.name = 'Huyền Anh Hoàng';
+    const b = blankProfile(p.name, p.avatar, p.color);
+    for (const k of Object.keys(b)) if (p[k] === undefined) p[k] = b[k];
+    p.stats = Object.assign({}, b.stats, p.stats);
+    p.streak = Object.assign({}, b.streak, p.streak);
+    return p;
   }
   function load() {
     try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
@@ -35,13 +43,9 @@ const Store = (() => {
     const f = fresh();
     db.settings = Object.assign({}, f.settings, db.settings || {});
     db.custom = db.custom || [];
-    for (const p of Object.values(db.profiles)) {
-      if (p.name === 'Huyền Anh') p.name = 'Huyền Anh Hoàng';
-      const b = blankProfile(p.name, p.avatar, p.color);
-      for (const k of Object.keys(b)) if (p[k] === undefined) p[k] = b[k];
-      p.stats = Object.assign({}, b.stats, p.stats);
-      p.streak = Object.assign({}, b.streak, p.streak);
-    }
+    db.removed = db.removed || {};
+    db.alias = db.alias || {};
+    Object.values(db.profiles).forEach(fill);
     if (db.active && !db.profiles[db.active]) db.active = db.order[0] || null;
   }
   function save(now) {
@@ -53,6 +57,39 @@ const Store = (() => {
     listeners.forEach(fn => fn());
   }
   const onChange = fn => listeners.add(fn);
+  const touch = p => { if (p) p.updated = Date.now(); };
+
+  function portable() {
+    return JSON.parse(JSON.stringify({ v: 1, profiles: db.profiles, order: db.order, custom: db.custom, removed: db.removed, alias: db.alias, examDate: db.settings.examDate || '', examAt: db.settings.examAt || 0 }));
+  }
+  function adopt(data) {
+    const next = JSON.parse(JSON.stringify(data || {}));
+    const incoming = next.profiles || {};
+    const alias = next.alias || {};
+    const resolve = id => { const seen = new Set(); while (alias[id] && !seen.has(id)) { seen.add(id); id = alias[id]; } return id; };
+    for (const id of Object.keys(db.profiles)) {
+      const to = resolve(id);
+      if (to === id || !incoming[to] || db.profiles[to]) continue;
+      db.profiles[to] = db.profiles[id];
+      delete db.profiles[id];
+      if (db.active === id) db.active = to;
+    }
+    const wanted = db.active && resolve(db.active);
+    for (const id of Object.keys(db.profiles)) if (!incoming[id]) delete db.profiles[id];
+    for (const [id, p] of Object.entries(incoming)) {
+      const current = db.profiles[id];
+      if (!current) { db.profiles[id] = fill(p); continue; }
+      Object.keys(current).forEach(k => { if (!(k in p)) delete current[k]; });
+      fill(Object.assign(current, p));
+    }
+    db.order = (next.order || Object.keys(incoming)).filter(id => db.profiles[id]);
+    db.custom = next.custom || [];
+    db.removed = next.removed || {};
+    db.alias = alias;
+    if (next.examAt || next.examDate) { db.settings.examDate = next.examDate; db.settings.examAt = next.examAt; }
+    db.active = db.profiles[wanted] ? wanted : db.order[0] || null;
+    save(true);
+  }
 
   function createProfile(name, avatar, color) {
     const p = blankProfile(name || 'Bạn', avatar || AVATARS[db.order.length % AVATARS.length], color || COLORS[db.order.length % COLORS.length]);
@@ -64,6 +101,7 @@ const Store = (() => {
   }
   function removeProfile(id) {
     delete db.profiles[id];
+    if (typeof Sync !== 'undefined' && Sync.state.user) db.removed[id] = Date.now();
     db.order = db.order.filter(x => x !== id);
     if (db.active === id) db.active = db.order[0] || null;
     save(true);
@@ -153,6 +191,7 @@ const Store = (() => {
     const k = U.dayKey();
     let sEvent = null;
     if (n) { p.xp += n; p.days[k] = (p.days[k] || 0) + n; sEvent = touchStreak(p); }
+    touch(p);
     const d = dayRec(p);
     const got = [];
     for (let guard = 0; guard < 5; guard++) {
@@ -178,7 +217,12 @@ const Store = (() => {
     const p = P(); if (!p || !id) return;
     p.miss = p.miss || {};
     if (!ok) p.miss[id] = { n: ((p.miss[id] && p.miss[id].n) || 0) + 1, at: Date.now() };
-    else if (p.miss[id]) { p.miss[id].n -= 1; if (p.miss[id].n <= 0) delete p.miss[id]; }
+    else if (p.miss[id]) {
+      p.miss[id].n -= 1;
+      p.miss[id].t = Date.now();
+      if (p.miss[id].n <= 0) { delete p.miss[id]; p.fixed = p.fixed || {}; p.fixed[id] = Date.now(); }
+    }
+    touch(p);
   }
   function missList(p = P()) {
     return Object.entries((p && p.miss) || {}).filter(([id]) => D.byId[id]).sort((a, b) => b[1].n - a[1].n || b[1].at - a[1].at).map(([id]) => id);
@@ -187,11 +231,13 @@ const Store = (() => {
     const p = P(); if (!p) return;
     const k = U.dayKey();
     p.mins[k] = (p.mins[k] || 0) + min;
+    touch(p);
     save();
   }
   function countAnswer(ok) {
     const p = P(); if (!p) return;
     p.stats.ans++;
+    touch(p);
     if (ok) { p.stats.ok++; bump('ok'); } else save();
   }
 
@@ -237,6 +283,9 @@ const Store = (() => {
     const p = db.profiles[id]; if (!p) return;
     const b = blankProfile(p.name, p.avatar, p.color);
     b.id = p.id; b.created = p.created; b.goal = p.goal;
+    b.edited = p.edited || 0;
+    const synced = typeof Sync !== 'undefined' && !!Sync.state.user;
+    if (synced) b.resetAt = b.updated = Date.now();
     db.profiles[id] = b; save(true);
   }
   function addCustom(list) {
@@ -248,5 +297,5 @@ const Store = (() => {
   function removeCustom(hz, py) { db.custom = db.custom.filter(x => !(x.hz === hz && x.py === py)); save(true); }
 
   load();
-  return { AVATARS, COLORS, BADGES, P, all, settings, get db() { return db; }, save, onChange, createProfile, removeProfile, setActive, levelOf, xpForLevel, todayXP, streakView, addXP, addMinutes, countAnswer, checkBadges, exportJSON, importJSON, resetProfileProgress, addCustom, removeCustom, quests, bump, takePending, noteMiss, missList, dayRec };
+  return { AVATARS, COLORS, BADGES, P, all, settings, get db() { return db; }, save, onChange, createProfile, removeProfile, setActive, portable, adopt, levelOf, xpForLevel, todayXP, streakView, addXP, addMinutes, countAnswer, checkBadges, exportJSON, importJSON, resetProfileProgress, addCustom, removeCustom, quests, bump, takePending, noteMiss, missList, dayRec };
 })();

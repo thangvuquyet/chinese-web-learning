@@ -24,39 +24,15 @@ App.register('home', {
       h('div.row.between', h('b', '🎯 Mục tiêu hôm nay'), h('span.small.muted', { style: { fontWeight: 600 } }, `${today} / ${p.goal} XP`)),
       h('div.mt', UI.progress(goalPct, goalPct >= 1 ? '' : 'jade'))));
 
-    const marks = [3, 7, 14, 30, 60, 100, 180, 365];
-    const next = marks.find(m => m > sv.n);
-    const state = sv.today ? 'on' : sv.n ? 'idle' : 'off';
-    const sub = sv.today ? [Icon.svg('check'), 'Hôm nay đã giữ chuỗi']
-      : sv.frozen ? ['Thẻ đóng băng đang giữ chuỗi. Học hôm nay để đi tiếp']
-      : sv.n ? ['Học một bài hôm nay để giữ chuỗi'] : ['Học một bài để bắt đầu chuỗi'];
-    const num = h('b.stk-num', String(sv.n));
-    if (sv.n) FX.countUp(num, sv.n, { from: 0, dur: 700 });
-    root.appendChild(h('div.card.mt.streak-card.' + state, { role: 'group', 'aria-label': `Chuỗi ${sv.n} ngày liên tiếp` },
-      h('div.stk-head',
-        h('div.stk-fire', FX.flame(sv.n, true)),
-        h('div.stk-main',
-          h('div.stk-eyebrow', 'Chuỗi ngày học'),
-          h('div.stk-count', num, h('span', 'ngày liên tiếp')),
-          h('div.stk-sub', ...sub)),
-        h('div.stk-ice', { title: `Thẻ đóng băng giữ chuỗi khi lỡ một ngày. Còn ${p.streak.freeze} thẻ` },
-          h('div.stk-slots', [0, 1, 2].map(i => h('span.stk-slot' + (i < p.streak.freeze ? '.on' : ''), Icon.svg('snow')))),
-          h('span.stk-ice-l', 'Đóng băng'))),
-      UI.weekRow(p),
-      next ? h('div.stk-next',
-        h('div.row.between', h('span', 'Mốc tiếp theo ', h('b', `${next} ngày`)), h('span.small.muted', { style: { fontWeight: 600 } }, `còn ${next - sv.n} ngày`)),
-        h('div', { style: { marginTop: '8px' } }, UI.progress(sv.n / next, 'gold'))) : null,
-      h('div.stk-foot', `Dài nhất ${p.streak.best} ngày. Đủ 7 ngày liền được tặng thêm 1 thẻ đóng băng.`)));
+    const streak = UI.streakCard(p, true);
+    streak.classList.add('card', 'mt');
+    root.appendChild(streak);
 
-    const QI = { goal: 'target', rev20: 'cards', lesson: 'route', speak5: 'mic', ok30: 'star', combo8: 'flame', perfect: 'trophy', listen: 'volume' };
     const qs = Store.quests(p);
     const qDone = qs.filter(q => q.done).length;
     root.appendChild(h('div.card.mt',
       h('div.row.between.mb', h('b', 'Nhiệm vụ hôm nay'), h('span.small.muted', { style: { fontWeight: 600 } }, `${qDone}/${qs.length} · mỗi nhiệm vụ +${qs[0] ? qs[0].xp : 10} XP`)),
-      h('div.quests', qs.map(q => h('div.quest' + (q.done ? '.done' : ''),
-        h('span.qi', Icon.svg(q.done ? 'check' : QI[q.id] || 'star')),
-        h('div.qb', h('b', q.t), UI.progress(q.v / q.target, q.done ? '' : 'gold')),
-        h('span.qv', q.done ? 'Xong' : `${q.v}/${q.target}`))))));
+      UI.questList(qs)));
     Store.save();
 
     const examDate = Store.settings().examDate;

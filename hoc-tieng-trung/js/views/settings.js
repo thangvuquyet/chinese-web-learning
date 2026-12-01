@@ -34,6 +34,26 @@ App.register('settings', {
     const p = Store.P();
     const s = Store.settings();
     root.appendChild(UI.pageTitle('⚙️', 'Cài đặt'));
+    let offSync = null;
+    if (Sync.enabled) {
+      const box = h('div.card.sync-card');
+      const draw = () => {
+        const st = Sync.state;
+        const label = { loading: 'Đang kết nối', signedOut: 'Chưa đăng nhập', syncing: 'Đang đồng bộ', synced: 'Đã đồng bộ', error: 'Lỗi đồng bộ' }[st.status] || '';
+        const when = st.at ? ' · cập nhật lúc ' + new Date(st.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+        clear(box);
+        box.append(...[
+          h('div.row.between.wrap', h('b', 'Đồng bộ nhiều máy'), h('span.pill' + (st.status === 'synced' ? '.ok' : st.status === 'error' ? '.bad' : ''), { role: 'status' }, label)),
+          h('p.small.muted', { style: { fontWeight: 500 } }, st.user ? st.user.email + when : 'Đăng nhập cùng một tài khoản Google trên mỗi máy để tiến độ tự cập nhật.'),
+          st.error ? h('p.small.sync-err', { role: 'alert' }, st.error) : null,
+          h('div.row.wrap', st.user ? [h('button.btn.sm', { onclick: () => Sync.push() }, '🔄 Đồng bộ ngay'), h('button.btn.ghost.sm', { onclick: () => Sync.signOut() }, 'Đăng xuất')] : h('button.btn.sm', { onclick: () => Sync.signIn() }, 'Đăng nhập Google'))
+        ].filter(Boolean));
+      };
+      draw();
+      offSync = Sync.on(draw);
+      root.appendChild(h('div.sec-title', '☁️ Đồng bộ'));
+      root.appendChild(box);
+    }
     root.appendChild(h('div.card',
       h('div.row', UI.avatarEl(p, 'lg'), h('div.grow', h('b', { style: { fontSize: '18px' } }, p.name), h('div.small.muted', { style: { fontWeight: 500 } }, 'Hồ sơ đang dùng')),
         h('button.btn.ghost.sm', { onclick: () => UI.profileEditor(p) }, '✏️ Sửa'), Store.all().length > 1 ? h('button.btn.ghost.sm', { onclick: UI.profileSwitcher }, '🔄 Đổi') : null)));
@@ -46,9 +66,9 @@ App.register('settings', {
 
     root.appendChild(h('div.sec-title', '🎯 Mục tiêu'));
     const goalRow = h('div.row.wrap');
-    const paintGoal = () => { clear(goalRow); [[20, 'Nhẹ nhàng'], [40, 'Đều đặn'], [70, 'Chăm chỉ'], [110, 'Tăng tốc']].forEach(([v, l]) => goalRow.appendChild(h('button.btn.sm' + (p.goal === v ? '' : '.ghost'), { onclick: () => { p.goal = v; Store.save(true); paintGoal(); UI.topbar(); } }, `${l} · ${v} XP`))); };
+    const paintGoal = () => { clear(goalRow); [[20, 'Nhẹ nhàng'], [40, 'Đều đặn'], [70, 'Chăm chỉ'], [110, 'Tăng tốc']].forEach(([v, l]) => goalRow.appendChild(h('button.btn.sm' + (p.goal === v ? '' : '.ghost'), { onclick: () => { p.goal = v; p.edited = Date.now(); Store.save(true); paintGoal(); UI.topbar(); } }, `${l} · ${v} XP`))); };
     paintGoal();
-    const dateIn = h('input.input', { type: 'date', value: s.examDate || '', onchange: e => { s.examDate = e.target.value; Store.save(true); FX.toast('Đã lưu ngày thi 📅'); } });
+    const dateIn = h('input.input', { type: 'date', value: s.examDate || '', onchange: e => { s.examDate = e.target.value; s.examAt = Date.now(); Store.save(true); FX.toast('Đã lưu ngày thi 📅'); } });
     root.appendChild(h('div.card', h('div.small', { style: { fontWeight: 600, marginBottom: '8px' } }, 'XP mỗi ngày (khoảng 1 XP ≈ 1 câu/1 thẻ)'), goalRow,
       h('div.field', h('label', '📅 Ngày thi dự kiến (hiện đếm ngược ở Trang chủ)'), dateIn),
       h('div.small.muted', { style: { fontWeight: 500 } }, 'Gợi ý: HSK 3.0 thi lần đầu toàn cầu ngày 13/12/2026; lịch các tháng sau xem trên chinesetest.cn.')));
@@ -99,7 +119,7 @@ App.register('settings', {
       rd.readAsText(f);
     });
     root.appendChild(h('div.card',
-      h('p.small', { style: { fontWeight: 500, marginTop: 0 } }, 'Tiến độ lưu trong trình duyệt của máy này. Hãy xuất file định kỳ để sao lưu, hoặc để chuyển sang điện thoại/máy khác.'),
+      h('p.small', { style: { fontWeight: 500, marginTop: 0 } }, Sync.enabled ? 'Tiến độ lưu trên máy này và đồng bộ qua Google khi đăng nhập. Vẫn nên xuất file định kỳ để sao lưu.' : 'Tiến độ lưu trong trình duyệt của máy này. Hãy xuất file định kỳ để sao lưu, hoặc để chuyển sang điện thoại/máy khác.'),
       h('div.row.wrap',
         h('button.btn.leaf.sm', {
           onclick: () => {
@@ -114,8 +134,9 @@ App.register('settings', {
     root.appendChild(h('div.sec-title', '🧹 Khác'));
     root.appendChild(h('div.card',
       h('div.row.wrap',
-        h('button.btn.ghost.sm', { onclick: async () => { if (await FX.confirm(`Xóa tiến độ của ${p.name}?`, 'Toàn bộ thẻ, điểm, huy hiệu của hồ sơ này sẽ về 0. Không thể hoàn tác (trừ khi có file sao lưu).', 'Xóa tiến độ', 'Thôi')) { Store.resetProfileProgress(p.id); FX.toast('Đã đặt lại tiến độ'); App.refresh(); } } }, '♻️ Đặt lại tiến độ hồ sơ này'),
-        Store.all().length > 1 ? h('button.btn.red.sm', { onclick: async () => { if (await FX.confirm(`Xóa hồ sơ ${p.name}?`, 'Hồ sơ và toàn bộ tiến độ sẽ bị xóa khỏi máy này.', 'Xóa hồ sơ', 'Thôi')) { Store.removeProfile(p.id); App.go('home'); } } }, '🗑️ Xóa hồ sơ') : null),
+        h('button.btn.ghost.sm', { onclick: async () => { if (await FX.confirm(`Xóa tiến độ của ${p.name}?`, 'Toàn bộ thẻ, điểm, huy hiệu của hồ sơ này sẽ về 0. ' + (Sync.state.user ? 'Áp dụng cho mọi máy đang đồng bộ, không thể hoàn tác.' : Sync.enabled ? 'Chỉ xóa trên máy này: khi đăng nhập đồng bộ, tiến độ trên Google sẽ được tải về lại.' : 'Không thể hoàn tác (trừ khi có file sao lưu).'), 'Xóa tiến độ', 'Thôi')) { Store.resetProfileProgress(p.id); FX.toast('Đã đặt lại tiến độ'); App.refresh(); } } }, '♻️ Đặt lại tiến độ hồ sơ này'),
+        Store.all().length > 1 ? h('button.btn.red.sm', { onclick: async () => { if (await FX.confirm(`Xóa hồ sơ ${p.name}?`, Sync.state.user ? 'Hồ sơ và toàn bộ tiến độ sẽ bị xóa trên mọi máy đang đồng bộ.' : 'Hồ sơ và toàn bộ tiến độ sẽ bị xóa khỏi máy này.', 'Xóa hồ sơ', 'Thôi')) { Store.removeProfile(p.id); App.go('home'); } } }, '🗑️ Xóa hồ sơ') : null),
       h('p.small.muted', { style: { fontWeight: 500 } }, 'Nguồn: định dạng đề theo đề cương HSK 3.0 (CTI, 2025) do các trang luyện thi tổng hợp; từ vựng: HSK 2.0 cấp 1–4 cộng phần bổ sung theo đề cương HSK 3.0 (11/2025) cấp 1–4; nét chữ: Hanzi Writer / Make Me a Hanzi; pinyin câu ví dụ: tra theo kho từ + quy tắc đa âm, biến điệu 一/不; thuật toán ôn: FSRS-4.5 (open-spaced-repetition). Câu hỏi và bài đọc do app biên soạn theo định dạng chính thức, không phải đề thi gốc.')));
+    return offSync;
   }
 });

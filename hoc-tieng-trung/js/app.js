@@ -27,7 +27,7 @@ const App = (() => {
     if (old && old._cleanup) try { old._cleanup(); } catch (e) {}
     document.querySelectorAll('body > .feedback').forEach(x => x.remove());
     U.clear(root);
-    if (!Store.P()) { UI.onboarding(); return; }
+    if (!Store.P()) { cleanup = UI.onboarding(); return; }
     const r = parse();
     const v = views[r.name] || views.home;
     current = r;
@@ -54,6 +54,26 @@ const App = (() => {
     if (m) m.content = dark ? '#0B1511' : '#0E6A59';
     return dark;
   }
+  const LIVE = ['home', 'path', 'exams', 'stats', 'more', 'settings', 'words', 'tips'];
+  function syncRefresh() {
+    if (!Store.P()) { render(); return; }
+    if (document.querySelector('#view .welcome')) { go('home'); return; }
+    const busy = document.getElementById('modal-root').childElementCount || FX.celeBusy() || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+    const name = current ? current.name : 'home';
+    if (busy || !LIVE.includes(name) || (current && current.params.length)) { UI.topbar(); return; }
+    const y = window.scrollY;
+    render();
+    const box = document.querySelector('#view > .view-root');
+    if (box) box.classList.add('still');
+    window.scrollTo(0, y);
+  }
+  const look = () => Sync.stable(JSON.parse(JSON.stringify(Store.portable(), (k, v) => k === 'mins' || k === 'updated' ? undefined : v)));
+  function received(data) {
+    const before = look();
+    Store.adopt(data);
+    D.loadCustom();
+    if (look() !== before) syncRefresh();
+  }
   function boot() {
     applyTheme();
     try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if ((Store.settings().theme || 'auto') === 'auto') applyTheme(); }); } catch (e) {}
@@ -67,6 +87,12 @@ const App = (() => {
     UI.applyNav();
     addEventListener('hashchange', render);
     Store.onChange(() => { if (Store.P()) { UI.topbar(); } });
+    Store.onChange(() => Sync.changed());
+    Sync.start({
+      name: 'hsk',
+      adapter: FirebaseSync.create(SYNC_CONFIG, 'meo-hsk'),
+      hooks: { read: Store.portable, merge: Merge.db, write: received }
+    });
     render();
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   }

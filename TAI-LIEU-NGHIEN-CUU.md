@@ -1,7 +1,7 @@
 # Học ngoại ngữ cùng nhau: tài liệu nghiên cứu, phương pháp và lộ trình
 
 > Dành cho hai vợ chồng học **tiếng Trung (HSK2 → HSK3–4)**, **tiếng Anh (TOEIC, mục tiêu 800–900 cho cả hai người)** và **tiếng Nhật (từ đầu → N3)**.
-> Cập nhật: 13/11/2026. Các con số về kỳ thi phải kiểm tra lại trên trang chính thức trước khi đăng ký (link ở mục 11).
+> Cập nhật: 13/11/2026. Các con số về kỳ thi phải kiểm tra lại trên trang chính thức trước khi đăng ký (link ở mục 12).
 
 ---
 
@@ -405,6 +405,7 @@ Tổng **khoảng 12–15 tháng** từ con số 0 đến N3 nếu đều đặn
    - gợi ý *Ôn thẻ đến hạn → Học bài tiếp theo → Thử thách nghe 5 phút*;
    - **Thẻ chuỗi ngày:** ngọn lửa cùng số ngày liên tiếp, số thẻ đóng băng còn lại, lịch tuần T2 đến CN (ngày đã học được đánh dấu, hôm nay có vòng viền) và chuỗi dài nhất;
    - **3 nhiệm vụ hôm nay**, mỗi nhiệm vụ xong được thưởng 10 XP. Nhiệm vụ đầu luôn là đạt mục tiêu XP; 2 nhiệm vụ còn lại đổi mỗi ngày (ôn 20 thẻ, xong 1 bài, đọc 5 câu đạt 80%, đúng 30 câu, 8 câu đúng liên tiếp, một bài không sai, 1 lượt luyện nghe).
+   - **Ba nút trên thanh đầu**, mỗi nút mở một bảng riêng: ngọn lửa mở thẻ chuỗi ngày; ngôi sao mở cấp độ, XP còn thiếu và XP hôm nay, tuần này, tổng (từ đây mở trang Tiến độ); vòng phần trăm mở mục tiêu hôm nay và hai nhiệm vụ thêm (từ đây xem bài hôm nay hoặc đổi mục tiêu).
 3. **Lộ trình:** các bài nối thành con đường.
    - Mỗi bài gồm học thẻ từ mới (8–14 từ), rồi luyện tập trộn khoảng 20 câu, xong nhận sao và XP.
    - Các dạng câu trong bài: chọn nghĩa, chọn chữ Hán, nghe chọn từ, chọn pinyin, nghe chọn thanh, điền từ vào câu, ghép cặp, **dịch câu tiếng Việt bằng cách xếp từ**, **nghe rồi xếp lại câu**, **đọc to một câu** (app chấm, cần đạt 70%, được thử 3 lần).
@@ -447,10 +448,10 @@ Tổng **khoảng 12–15 tháng** từ con số 0 đến N3 nếu đều đặn
 | Đề thi thử | 20 đề HSK3 + 20 đề HSK4; mỗi lần làm lại khoảng 70% câu hỏi được thay mới |
 
 ### 9.4 Sao lưu
-Vào Cài đặt → **Xuất tiến độ** để lưu file `.json`. Sang máy khác thì **Nhập tiến độ**. Tiến độ lưu trong trình duyệt, nên xóa dữ liệu trình duyệt sẽ mất.
+Vào Cài đặt → **Xuất tiến độ** để lưu file `.json`. Sang máy khác thì **Nhập tiến độ**. Tiến độ lưu trong trình duyệt, nên xóa dữ liệu trình duyệt sẽ mất. Muốn nhiều máy tự cập nhật thì bật đồng bộ Google (mục 11).
 
 ### 9.5 Giới hạn cần biết
-- Dữ liệu nằm trong trình duyệt của từng máy. Học trên máy khác thì dùng **Xuất / Nhập tiến độ** để mang theo.
+- Dữ liệu nằm trong trình duyệt của từng máy. Chưa bật đồng bộ (mục 11) thì học trên máy khác phải dùng **Xuất / Nhập tiến độ** để mang theo.
 - Câu hỏi, hội thoại và bài đọc trong app **do tôi biên soạn** bám đúng định dạng và phạm vi từ vựng chính thức. Đây **không phải đề thi gốc**, vì đề gốc có bản quyền. Trước kỳ thi nên làm thêm đề mẫu chính thức trên chinesetest.cn.
 - Kho từ đã đủ đề cương HSK 3.0 cấp 1–4. Danh sách đề cương lấy từ một trang luyện thi tổng hợp lại, không phải file gốc của CTI, nên vẫn có thể lệch vài từ.
 - 846 từ bổ sung chưa có câu ví dụ riêng: thẻ từ của chúng chỉ hiện ví dụ khi trong kho câu có sẵn câu chứa từ đó. Bài luyện vẫn đủ các dạng nghĩa, nghe, chữ Hán, pinyin.
@@ -528,6 +529,11 @@ Trang **Hôm nay** tự xếp kế hoạch dựa trên dữ liệu của từng 
 
 Thêm vào đó có 3 nhiệm vụ mỗi ngày (+10 XP mỗi nhiệm vụ), chuỗi ngày học, thẻ đóng băng (giữ chuỗi khi lỡ một ngày, được tặng thêm sau mỗi 7 ngày) và huy hiệu.
 
+**Ba nút trên thanh đầu**, mỗi nút mở một bảng riêng:
+- **Ngọn lửa:** chuỗi ngày hiện tại, lịch tuần, chuỗi dài nhất, số thẻ đóng băng.
+- **Ngôi sao:** cấp độ, số XP còn thiếu để lên cấp, XP hôm nay, tuần này và tổng; từ đây mở được trang Thống kê. Trên điện thoại nút này được ẩn cho gọn.
+- **Vòng phần trăm:** mục tiêu XP hôm nay và hai nhiệm vụ thêm; từ đây mở kế hoạch học hoặc đổi mục tiêu.
+
 ### 10.3 Nội dung có trong app
 
 | Mục | Số lượng | Ghi chú |
@@ -568,7 +574,8 @@ Thêm vào đó có 3 nhiệm vụ mỗi ngày (+10 XP mỗi nhiệm vụ), chu�
 ### 10.6 Cùng nhau: hai người học chung
 
 - **Cùng một máy:** bấm vào hồ sơ ở góc trên trái (hoặc ảnh đại diện) → **Đổi người học**.
-- **Hai máy khác nhau:** vào **Cùng nhau** → **Tạo link tiến độ** → gửi link qua Zalo/Messenger. Người kia mở link là app cập nhật tiến độ của bạn (kèm lời nhắn chưa gửi). Link chỉ chứa số liệu tóm tắt (XP, chuỗi ngày, điểm dự đoán, số từ, điểm đề), không có dữ liệu cá nhân khác.
+- **Hai máy khác nhau, có đồng bộ (mục 11):** hai người đăng nhập trên máy của mình, tiến độ và lời nhắn tự cập nhật.
+- **Hai máy khác nhau, chưa đăng nhập đồng bộ:** vào **Cùng nhau** → **Tạo link tiến độ** → gửi link qua Zalo/Messenger. Người kia mở link là app cập nhật tiến độ của bạn (kèm lời nhắn chưa gửi). Link chỉ chứa số liệu tóm tắt (XP, chuỗi ngày, điểm dự đoán, số từ, điểm đề), không có dữ liệu cá nhân khác.
 - Trang **Cùng nhau** có: chuỗi đôi (chỉ tăng khi cả hai cùng học trong ngày), mục tiêu tuần của đội, đua XP tuần với biểu đồ từng ngày, bảng so 9 chỉ số, lời nhắn động viên.
 
 ### 10.7 Học hỏi từ các app lớn
@@ -623,13 +630,91 @@ Tính năng của Pawlish được chọn sau khi xem cách các app học ngo�
 ### 10.11 Sao lưu và giới hạn
 
 - **Sao lưu:** Cài đặt → **Tải file** (chứa tiến độ cả hai người) → mở trên máy khác → **Chọn file**.
-- **Dữ liệu cục bộ:** tiến độ lưu trong trình duyệt. Bản mở từ thư mục code (file://) và bản online lưu riêng; nên học trên bản online đã cài.
+- **Dữ liệu cục bộ:** tiến độ lưu trong trình duyệt. Bản mở từ thư mục code (file://) và bản online lưu riêng; nên học trên bản online đã cài. Đồng bộ nhiều máy xem mục 11.
 - **Câu hỏi do app biên soạn**, theo đúng định dạng ETS nhưng không phải đề thật. Nên làm thêm bộ đề ETS chính thức (*公式問題集* của IIBC hoặc *ETS TOEIC Official Prep*) khoảng 1 tháng trước ngày thi.
 - **Câu Part 5 sinh tự động** từ câu ví dụ đôi khi có hơn một đáp án nghe hợp lý. Gặp câu như vậy hãy đọc giải thích nghĩa từng từ; trong đề thi thử loại câu này chỉ chiếm khoảng 1/4 Part 5.
 
 ---
 
-## 11. Nguồn tham khảo
+## 11. Đồng bộ tiến độ giữa nhiều máy (đăng nhập Google)
+
+> Trạng thái ngày 26/11/2026: cả hai app đã có sẵn phần đồng bộ nhưng **chưa bật**. Nút đăng nhập chỉ hiện sau khi tệp `js/config.js` của app có cấu hình Firebase. Đã thử bằng hai máy giả lập; đăng nhập Google và kho dữ liệu thật chưa thử vì chưa có dự án Firebase.
+
+### 11.1 Cách hoạt động
+
+- Học trên máy nào cũng lưu ngay trên máy đó. Đã đăng nhập và có mạng thì vài giây sau tiến độ được gửi lên kho Firestore riêng của gia đình, máy khác đang mở tự nhận.
+- Mất mạng vẫn học bình thường, có mạng lại thì hai bên được gộp.
+- **Cách gộp:**
+  - thẻ từ lấy lần ôn mới nhất;
+  - bài đã học, đề thi, huy hiệu, từ tự nhập được gộp lại;
+  - câu đã sửa đúng không quay lại sổ lỗi;
+  - tên và mục tiêu lấy lần sửa mới nhất;
+  - xóa tiến độ trên máy **đang đăng nhập** thì mọi máy cùng xóa; xóa trên máy chưa đăng nhập chỉ có tác dụng ở máy đó.
+- **App tiếng Trung:** nếu hai máy đã học riêng trước khi đồng bộ, hồ sơ trùng tên được gộp làm một.
+- **Không đồng bộ:** đề đang làm dở, phần xem lại từng câu của đề TOEIC (điểm vẫn đồng bộ), giọng đọc, chế độ sáng tối, API key Claude.
+
+### 11.2 Tạo dự án Firebase (làm một lần, khoảng 10 phút)
+
+Dùng tài khoản Google **cá nhân**, không dùng mail công ty. Gói **Spark** miễn phí, không cần thẻ.
+
+1. Mở https://console.firebase.google.com → tạo dự án mới (ví dụ `hoc-ngoai-ngu`). Google Analytics không cần, có thể tắt.
+2. Trang tổng quan dự án → bấm biểu tượng web `</>` → đặt tên → **Register app** → chép đoạn `firebaseConfig`.
+3. **Authentication** → **Get started** → **Sign-in method** → **Google** → **Enable** → chọn email hỗ trợ → **Save**.
+4. **Authentication** → **Settings** → **Authorized domains** → **Add domain** → `thangvuquyet.github.io`.
+5. **Firestore Database** → **Create database** → bản **Standard** → vị trí `asia-southeast1` (Singapore) → **Production mode**.
+6. Tab **Rules** → thay toàn bộ bằng đoạn dưới, điền hai email thật (viết thường) → **Publish**. Email chỉ nhập ở trang Firebase, không đưa vào code.
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function allowed(emails) {
+      return request.auth != null
+        && request.auth.token.email_verified
+        && request.auth.token.email in emails;
+    }
+    match /family/toeic {
+      allow read, write: if allowed(['EMAIL_QUYET_THANG', 'EMAIL_HUYEN_ANH']);
+    }
+    match /family/hsk {
+      allow read, write: if allowed(['EMAIL_HUYEN_ANH']);
+    }
+  }
+}
+```
+
+7. Dán cấu hình vào `js/config.js` của **cả hai** app rồi đưa lên web:
+
+```js
+const SYNC_CONFIG = {
+  apiKey: '...',
+  authDomain: '...',
+  projectId: '...',
+  appId: '...'
+};
+```
+
+Cấu hình web của Firebase được phép công khai. Dữ liệu được bảo vệ bằng đăng nhập Google và quy tắc ở bước 6.
+
+### 11.3 Bật đồng bộ trên từng máy
+
+1. **Đăng nhập trước trên máy đang có nhiều tiến độ nhất:** Cài đặt → **Đăng nhập Google** → chờ trạng thái **Đã đồng bộ**.
+2. Máy mới: ngay màn hình chào bấm **Đã học trên máy khác? Đăng nhập Google**. Máy đã dùng app: vào Cài đặt đăng nhập.
+3. Máy chỉ có dữ liệu thử: xóa tiến độ trong Cài đặt **trước khi** đăng nhập, nếu không dữ liệu thử sẽ được gộp vào dữ liệu thật.
+4. **App TOEIC:** mỗi người đăng nhập bằng tài khoản của mình, cả hai cùng thấy hai hồ sơ.
+5. **App tiếng Trung:** chỉ tài khoản của Huyền Anh được phép. Đăng nhập app nào chỉ có tác dụng cho app đó.
+
+### 11.4 Giới hạn
+
+- Hai máy cùng học khi **đều đang mất mạng** trong một ngày thì XP và số phút của ngày đó lấy số lớn hơn, không cộng dồn.
+- Gói miễn phí của Firestore cho 1 GiB, 50.000 lượt đọc và 20.000 lượt ghi mỗi ngày ([tài liệu Firebase](https://firebase.google.com/docs/firestore/quotas)); hai người học không tới mức này. Không cần nâng lên gói Blaze.
+- Mỗi app lưu toàn bộ tiến độ trong một bản ghi, tối đa khoảng 1 MB. Thử với dữ liệu rất đầy (học hết kho từ, hai năm liên tục) được khoảng 0,55 MB cho TOEIC và 0,39 MB cho tiếng Trung.
+- Đăng nhập dùng cửa sổ bật lên: trình duyệt chặn thì cho phép cửa sổ bật lên rồi thử lại. Chưa thử trên điện thoại.
+- Vẫn nên thỉnh thoảng tải file sao lưu. Nhập file sao lưu khi đang đồng bộ sẽ **gộp** vào dữ liệu chung, không quay về trạng thái cũ.
+
+---
+
+## 12. Nguồn tham khảo
 
 **Kỳ thi**
 - Chinese Testing International: https://www.chinesetest.cn (HSK, HSK 3.0, đề mẫu)

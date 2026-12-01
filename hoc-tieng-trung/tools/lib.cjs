@@ -8,6 +8,8 @@ function loadApp(root, pick) {
   const store = {};
   const sandbox = {
     console,
+    setTimeout,
+    clearTimeout,
     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
     navigator: { userAgent: 'node' },
     document: { createElement: () => ({}), getElementById: () => null },

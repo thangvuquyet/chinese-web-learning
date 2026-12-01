@@ -56,11 +56,84 @@ const UI = (() => {
       h('div.tb-stats',
         h('button.tb-search', { onclick: () => Palette.open(), title: 'Tìm nhanh (Ctrl K hoặc /)' }, Icon.svg('search'), h('span', 'Tìm nhanh'), h('kbd', 'Ctrl K')),
         h('button.tb-ic', { onclick: toggleTheme, title: 'Chế độ sáng, tối', 'aria-label': 'Đổi chế độ sáng tối' }, Icon.svg(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')),
-        h('span.chip.flame' + (sv.today ? '' : '.off'), { title: sv.today ? 'Chuỗi ngày học' : 'Học hôm nay để giữ lửa!' }, h('span.em', Icon.svg('flame')), sv.n),
-        h('span.chip.xp', { title: 'Tổng XP' }, Icon.svg('star'), p.xp),
-        h('span', { title: `Mục tiêu hôm nay: ${Store.todayXP(p)}/${p.goal} XP` }, ring(goalPct, goalPct >= 1 ? '#2A9D68' : '#0F7B66', goalPct >= 1 ? '✓' : Math.round(goalPct * 100) + '%'))
+        opener('chip.flame' + (sv.today ? '' : '.off'), (sv.today ? 'Chuỗi ngày học: ' : 'Học hôm nay để giữ chuỗi: ') + sv.n + ' ngày', streakPanel, h('span.em', Icon.svg('flame')), sv.n),
+        opener('chip.xp', `Tổng ${p.xp} XP. Xem cấp độ`, xpPanel, Icon.svg('star'), p.xp),
+        opener('tb-goal', `Mục tiêu hôm nay: ${Store.todayXP(p)}/${p.goal} XP. Xem nhiệm vụ`, goalPanel, goalRing(goalPct))
       )
     );
+  }
+  function opener(cls, label, open, ...kids) {
+    return h('button.' + cls, { type: 'button', title: label, 'aria-label': label, 'aria-haspopup': 'dialog', onclick: open }, ...kids);
+  }
+  const goalRing = pct => ring(pct, pct >= 1 ? '#2A9D68' : '#0F7B66', pct >= 1 ? '✓' : Math.round(pct * 100) + '%');
+  const leave = (close, to) => () => { close(); App.go(to); };
+  const tiles = list => h('div.tp-tiles', list.map(([v, k]) => h('div.stat', h('b', String(v)), h('span', k))));
+  const QUEST_ICON = { goal: 'target', rev20: 'cards', lesson: 'route', speak5: 'mic', ok30: 'star', combo8: 'flame', perfect: 'trophy', listen: 'volume' };
+  function questList(list) {
+    return h('div.quests', list.map(q => h('div.quest' + (q.done ? '.done' : ''),
+      h('span.qi', Icon.svg(q.done ? 'check' : QUEST_ICON[q.id] || 'star')),
+      h('div.qb', h('b', q.t), progress(q.v / q.target, q.done ? '' : 'gold')),
+      h('span.qv', q.done ? 'Xong' : `${q.v}/${q.target}`))));
+  }
+  function streakCard(p, count) {
+    const sv = Store.streakView(p);
+    const next = [3, 7, 14, 30, 60, 100, 180, 365].find(m => m > sv.n);
+    const state = sv.today ? 'on' : sv.n ? 'idle' : 'off';
+    const sub = sv.today ? [Icon.svg('check'), 'Hôm nay đã giữ chuỗi']
+      : sv.frozen ? ['Thẻ đóng băng đang giữ chuỗi. Học hôm nay để đi tiếp']
+      : sv.n ? ['Học một bài hôm nay để giữ chuỗi'] : ['Học một bài để bắt đầu chuỗi'];
+    const num = h('b.stk-num', String(sv.n));
+    if (count && sv.n) FX.countUp(num, sv.n, { from: 0, dur: 700 });
+    return h('div.streak-card.' + state, { role: 'group', 'aria-label': `Chuỗi ${sv.n} ngày liên tiếp` },
+      h('div.stk-head',
+        h('div.stk-fire', FX.flame(sv.n, true)),
+        h('div.stk-main',
+          h('div.stk-eyebrow', 'Chuỗi ngày học'),
+          h('div.stk-count', num, h('span', 'ngày liên tiếp')),
+          h('div.stk-sub', ...sub)),
+        h('div.stk-ice', { title: `Thẻ đóng băng giữ chuỗi khi lỡ một ngày. Còn ${p.streak.freeze} thẻ` },
+          h('div.stk-slots', [0, 1, 2].map(i => h('span.stk-slot' + (i < p.streak.freeze ? '.on' : ''), Icon.svg('snow')))),
+          h('span.stk-ice-l', 'Đóng băng'))),
+      weekRow(p),
+      next ? h('div.stk-next',
+        h('div.row.between', h('span', 'Mốc tiếp theo ', h('b', `${next} ngày`)), h('span.small.muted', { style: { fontWeight: 600 } }, `còn ${next - sv.n} ngày`)),
+        h('div', { style: { marginTop: '8px' } }, progress(sv.n / next, 'gold'))) : null,
+      h('div.stk-foot', `Dài nhất ${p.streak.best} ngày. Đủ 7 ngày liền được tặng thêm 1 thẻ đóng băng.`));
+  }
+  function streakPanel() {
+    const p = Store.P(); if (!p) return;
+    FX.modal(close => {
+      const card = streakCard(p);
+      card.classList.add('card');
+      return h('div.tb-panel',
+        h('h2', 'Chuỗi ngày học'),
+        card,
+        Store.streakView(p).today ? null : h('button.btn.block.mt', { onclick: leave(close, 'home') }, 'Học ngay'));
+    });
+  }
+  function xpPanel() {
+    const p = Store.P(); if (!p) return;
+    const lv = Store.levelOf(p.xp), from = Store.xpForLevel(lv), to = Store.xpForLevel(lv + 1);
+    const week = weekKeys().reduce((n, k) => n + (p.days[k] || 0), 0);
+    FX.modal(close => h('div.tb-panel',
+      h('h2', 'Điểm kinh nghiệm (XP)'),
+      h('div.tp-level',
+        h('div.seal.jade.lv-seal', h('b', String(lv)), h('small', '级')),
+        h('div.grow', h('b', `Còn ${to - p.xp} XP nữa lên cấp ${lv + 1}`), progress((p.xp - from) / (to - from), 'gold'), h('div.small.muted', `${p.xp} / ${to} XP`))),
+      tiles([[Store.todayXP(p), 'XP hôm nay'], [week, 'XP tuần này'], [p.xp, 'Tổng XP']]),
+      h('p.small.muted', 'Học bài, ôn thẻ, luyện nghe nói, thi thử và hoàn thành nhiệm vụ ngày đều được XP.'),
+      h('button.btn.ghost.block', { onclick: leave(close, 'stats') }, 'Xem tiến độ đầy đủ')));
+  }
+  function goalPanel() {
+    const p = Store.P(); if (!p) return;
+    const t = Store.todayXP(p), pct = t / p.goal;
+    const extra = Store.quests(p).filter(q => q.id !== 'goal');
+    FX.modal(close => h('div.tb-panel',
+      h('h2', 'Mục tiêu hôm nay'),
+      h('div.tp-hero', goalRing(pct), h('b', `${t} / ${p.goal} XP`), h('p.muted', pct >= 1 ? 'Bạn đã đạt mục tiêu hôm nay.' : `Còn ${p.goal - t} XP nữa là đạt.`)),
+      h('h3', `Nhiệm vụ thêm, mỗi nhiệm vụ +${extra[0] ? extra[0].xp : 10} XP`),
+      questList(extra),
+      h('div.row.wrap.mt', h('button.btn.grow', { onclick: leave(close, 'home') }, 'Xem bài hôm nay'), h('button.btn.ghost', { onclick: leave(close, 'settings') }, 'Đổi mục tiêu'))));
   }
   const TABS = [
     ['home', 'home', 'Trang chủ'],
@@ -210,7 +283,7 @@ const UI = (() => {
         h('button.btn.block.mt', {
           onclick: () => {
             if (!name.trim()) { FX.toast('Nhập tên trước nhé!'); return; }
-            if (p) { p.name = name.trim(); p.avatar = avatar; p.color = color; Store.save(true); }
+            if (p) { p.name = name.trim(); p.avatar = avatar; p.color = color; p.edited = Date.now(); Store.save(true); }
             else { const np = Store.createProfile(name.trim(), avatar, color); Store.setActive(np.id); }
             close(); App.refresh(); onDone && onDone();
           }
@@ -239,6 +312,18 @@ const UI = (() => {
       h('button.btn.block.mt', { onclick: start }, 'Bắt đầu học 🚀')
     );
     view.appendChild(card);
+    if (!Sync.enabled) return null;
+    const syncBox = h('div.wel-sync.mt');
+    const drawSync = () => {
+      clear(syncBox);
+      const s = Sync.state;
+      if (!s.user) syncBox.append(h('button.btn.ghost.block', { onclick: () => Sync.signIn() }, 'Đã học trên máy khác? Đăng nhập Google'));
+      else syncBox.append(h('div.small.muted', 'Đã đăng nhập ' + s.user.email + (s.status === 'synced' ? '. Tài khoản này chưa có tiến độ. Nếu đã học trên máy khác, hãy đăng nhập trên máy đó trước, hoặc bấm Bắt đầu học.' : s.status === 'error' ? '.' : '. Đang lấy tiến độ…')));
+      if (s.error) syncBox.append(h('p.small.sync-err', { role: 'alert' }, s.error));
+    };
+    drawSync();
+    card.append(syncBox);
+    return Sync.on(drawSync);
   }
 
   function award(xp) {
@@ -274,11 +359,16 @@ const UI = (() => {
     if (!list.length) return;
     setTimeout(() => list.forEach(x => FX.cele(x)), 1250);
   }
-  function weekRow(p) {
+  function weekKeys() {
     const now = new Date();
     const dow = (now.getDay() + 6) % 7;
+    return Array.from({ length: 7 }, (_, i) => U.dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow + i)));
+  }
+  function weekRow(p) {
+    const keys = weekKeys();
+    const dow = (new Date().getDay() + 6) % 7;
     const names = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-    const at = i => (p.days[U.dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow + i))] || 0) > 0;
+    const at = i => (p.days[keys[i]] || 0) > 0;
     return h('div.week', names.map((nm, i) => {
       const did = at(i);
       return h('div.wd' + (did ? '.on' : '') + (did && i > 0 && at(i - 1) ? '.link' : '') + (i === dow ? '.today' : '') + (i > dow ? '.future' : ''), h('i', did ? Icon.svg('check') : null), h('span', nm));
@@ -328,5 +418,5 @@ const UI = (() => {
     const size = cls || (ch.length > 3 ? 'sm' : ch.length > 2 ? 'md' : '');
     return h('div.big-hz' + (size ? '.' + size : ''), { lang: 'zh-CN', 'aria-label': text }, ch.map(c => /[㐀-鿿]/.test(c) ? h('span.gz', h('span', c)) : h('span', c)));
   }
-  return { avatarEl, toggleTheme, audioBtn, stars, ring, progress, topbar, tabbar, wordDetail, exampleBox, openWord, writerPanel, writerModal, loadHanziWriter, profileSwitcher, profileEditor, onboarding, celebrate, award, weekRow, empty, backBtn, pageTitle, hz, applyNav };
+  return { avatarEl, toggleTheme, audioBtn, stars, ring, progress, topbar, tabbar, wordDetail, exampleBox, openWord, writerPanel, writerModal, loadHanziWriter, profileSwitcher, profileEditor, onboarding, celebrate, award, weekRow, streakCard, questList, empty, backBtn, pageTitle, hz, applyNav };
 })();
