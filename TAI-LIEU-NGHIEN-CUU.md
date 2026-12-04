@@ -728,12 +728,14 @@ Cấu hình web của Firebase được phép công khai. Dữ liệu được b
 
 App học tiếng Nhật cho **một người học là Quyết Thắng Vũ**, đi từ **con số 0 (chưa biết kana)** tới **JLPT N3**. Linh vật là chú chó Shiba đeo vòng cổ xanh. Màu chủ đạo xanh chàm, không dùng màu hồng.
 
-> Trạng thái ngày 04/12/2026: app chạy được trên máy, **chưa có repo GitHub và chưa đưa lên mạng**. Mã nguồn nằm trong thư mục `japanese-app/` (có git riêng, chưa commit). Chưa tạo audio Azure nên app đang dùng giọng đọc tiếng Nhật của trình duyệt.
+> Trạng thái ngày 04/12/2026: mã nguồn ở repo riêng https://github.com/thangvuquyet/japanese-web-learning (thư mục `japanese-app/` trên máy). Cần bật GitHub Pages một lần để có địa chỉ online (xem 12.1). Chưa tạo audio Azure nên app đang dùng giọng đọc tiếng Nhật của trình duyệt.
 
 ### 12.1 Mở app
 
-- **Hiện tại:** mở `japanese-app/index.html` bằng Chrome hoặc Edge. Mở từ file:// thì app chạy đủ, chỉ không cài được thành app và không chạy offline.
-- **Khi đã có repo và GitHub Pages:** mở địa chỉ Pages bằng Chrome, bấm **Cài đặt** ở cuối thanh địa chỉ để có biểu tượng Shiba trên màn hình. Điện thoại chọn "Thêm vào màn hình chính".
+- **Online:** https://thangvuquyet.github.io/japanese-web-learning/ (GitHub Pages của repo riêng https://github.com/thangvuquyet/japanese-web-learning, tự cập nhật mỗi lần push lên nhánh `main`).
+  - Bật Pages lần đầu: vào repo → **Settings** → **Pages** → **Source**: *Deploy from a branch* → nhánh `main`, thư mục `/ (root)` → **Save**. Khoảng 1–2 phút sau địa chỉ trên mở được.
+  - Mở bằng Chrome, bấm **Cài đặt** ở cuối thanh địa chỉ để có biểu tượng Shiba trên màn hình. Điện thoại chọn "Thêm vào màn hình chính".
+- **Trên máy:** mở `japanese-app/index.html` bằng Chrome hoặc Edge. Mở từ file:// thì app chạy đủ, chỉ không cài được thành app và không chạy offline.
 - **Lần đầu mở:** nhập tên (mặc định "Quyết Thắng Vũ"), bấm **Bắt đầu học**. Đã học trên máy khác thì bấm **Đăng nhập Google** (chỉ hiện khi đã bật đồng bộ, xem mục 11).
 - **Nếu không có tiếng đọc:**
   - Windows: Cài đặt → Thời gian & ngôn ngữ → Giọng nói → Thêm giọng → Tiếng Nhật. Edge có giọng Nanami và Keita nghe tự nhiên nhất.
