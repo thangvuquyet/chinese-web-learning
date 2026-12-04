@@ -107,16 +107,18 @@ App.register('review', {
       [[1, '😵 Quên', 'g1'], [2, '😅 Khó', 'g2'], [3, '🙂 Được', 'g3'], [4, '😎 Dễ', 'g4']].forEach(([g, label, cls]) => {
         grades.appendChild(h('button.grade.' + cls, { onclick: () => rate(g) }, label, h('small', U.fmtInterval(pv[g]))));
       });
+      const say = h('div.review-say.hidden');
+      if (Pron.enabled()) say.appendChild(h('button.btn.ghost.sm', { onclick: () => { const m = Pron.mic({ target: w.hz, compact: true, hint: 'Đọc to từ này', play: () => Speech.speak(w.hz) }); say.replaceChildren(m); m.start(); } }, '🎤 Đọc thử từ này'));
       root.append(
         h('div.quiz-top', h('button.btn.ghost.icon.sm', { onclick: overview, title: 'Dừng ôn, giữ kết quả các thẻ đã chấm' }, '✕'), UI.progress(1 - totalLeft / (totalLeft + stats[1] + stats[2] + stats[3] + stats[4] || 1), 'indigo'), h('span.combo', `${totalLeft} thẻ`)),
-        flash, reveal, grades,
+        flash, reveal, grades, say,
         h('p.center.small.muted', { style: { fontWeight: 500 } }, 'Phím tắt: ', h('span.kbd', 'Space'), ' lật · ', h('span.kbd', '1–4'), ' chấm'));
       if (!reverse && Store.settings().autoplay) setTimeout(() => Speech.speak(w.hz), 250);
       let flipped = false;
       function flip() {
         if (flipped) return; flipped = true;
         flash.classList.add('flipped'); FX.sfx.flip();
-        reveal.classList.add('hidden'); grades.classList.remove('hidden');
+        reveal.classList.add('hidden'); grades.classList.remove('hidden'); say.classList.remove('hidden');
         if (reverse) setTimeout(() => Speech.speak(w.hz), 300);
       }
       function rate(g) {
@@ -153,7 +155,7 @@ App.register('review', {
         extra: h('div.grid4', [[1, '😵'], [2, '😅'], [3, '🙂'], [4, '😎']].map(([g, e]) => h('div.stat', h('b', e + ' ' + stats[g]), h('span', ['', 'Quên', 'Khó', 'Được', 'Dễ'][g])))),
         buttons: [h('button.btn.block', { onclick: () => App.go('path') }, '🗺️ Học bài mới'), h('button.btn.ghost.block', { onclick: () => App.go('home') }, '🏠 Trang chủ')]
       });
-      UI.celebrate(ev);
+      UI.celebrate();
     }
   }
 });

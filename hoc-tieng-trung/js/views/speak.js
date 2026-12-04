@@ -22,7 +22,9 @@ App.register('speak', {
       return h('details.card.tint-indigo.how',
         h('summary', 'App chấm phát âm thế nào?'),
         h('p', 'App dùng bộ nhận dạng giọng nói tiếng Trung của trình duyệt để nghe bạn đọc, rồi so từng âm tiết với câu mẫu: chữ xanh là đúng, chữ vàng là đúng âm nhưng sai thanh, chữ cam là lẫn âm gần giống (zh/z, an/ang…), chữ đỏ là chưa nghe ra.'),
-        h('p', 'Bộ nhận dạng hay "đoán giúp" theo ngữ cảnh nên đôi khi bỏ qua lỗi thanh nhỏ. Vì vậy hãy bấm "Nghe lại giọng mình" để tự so với giọng mẫu.'));
+        h('p', 'Điểm = số chữ đúng (sai thanh được nửa điểm, lẫn âm gần giống được hơn nửa) chia cho số chữ của câu; đọc thừa chữ bị trừ. Số, giờ (3:30 = 三点半), 两/二 đều được quy đổi trước khi so.'),
+        h('p', 'Trên máy tính, micro tự dừng khi bạn ngừng khoảng 1,5 giây (nhanh hơn nếu đã đọc hết câu), nên có thể ngập ngừng giữa câu mà không bị cắt. Trên điện thoại, micro dừng ngay khi bạn ngừng nói, nên đọc liền một hơi.'),
+        h('p', 'Bộ nhận dạng hay "đoán giúp" theo ngữ cảnh nên đôi khi bỏ qua lỗi thanh nhỏ. Vì vậy sau khi chấm hãy bấm "So mẫu với giọng mình" (máy tính) để nghe giọng mẫu rồi giọng mình liền nhau và tự sửa thanh.'));
     }
 
     function repeat() {
@@ -110,7 +112,7 @@ App.register('speak', {
             sc != null ? h('span.sh-score', sc + '%') : null,
             h('button.btn.ghost.icon.sm', { title: 'Nghe câu này', onclick: e => { e.stopPropagation(); Speech.speak(l.text, { gender: gender(l) }); } }, Icon.svg('volume')),
             micB),
-          l.res ? Pron.view(l.res, { audio: l.audio, compact: true }) : null);
+          l.res ? Pron.view(l.res, { audio: l.audio, compact: true, play: () => Speech.speak(l.text, { gender: gender(l) }) }) : null);
       }
       function paintList() { clear(list); lines.forEach((l, i) => list.appendChild(rowOf(l, i))); }
       function stop() { running = false; Speech.stop(); Speech.stopListen(); btn.textContent = btnText(); status.textContent = 'Đã dừng. Bấm Làm tiếp để đọc tiếp các câu chưa chấm.'; paintList(); }
@@ -135,7 +137,7 @@ App.register('speak', {
           if (!running) return;
           status.textContent = '🎙️ Đến lượt bạn, đọc lại câu vừa nghe…';
           let r = null;
-          try { r = await Speech.listen({ record: true, onInterim: t => { status.textContent = '🎙️ ' + t; } }); }
+          try { r = await Speech.listen({ record: true, auto: true, enough: Pron.enough(lines[i].text), maxMs: Math.min(30000, 6000 + lines[i].text.length * 600), onInterim: t => { status.textContent = '🎙️ ' + t; } }); }
           catch (e) { return halt(e.message === 'network' ? 'Nhận dạng giọng nói cần Internet.' : e.message === 'not-allowed' ? 'Hãy cho phép trang này dùng micro rồi bấm Làm tiếp.' : 'Lỗi nhận dạng: ' + e.message); }
           if (!running) return;
           if (!r.text) return halt('Chưa nghe thấy bạn đọc câu này. Bấm Làm tiếp để thử lại từ câu này.');

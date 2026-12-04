@@ -1,7 +1,7 @@
 # Học ngoại ngữ cùng nhau: tài liệu nghiên cứu, phương pháp và lộ trình
 
 > Dành cho hai vợ chồng học **tiếng Trung (HSK2 → HSK3–4)**, **tiếng Anh (TOEIC, mục tiêu 800–900 cho cả hai người)** và **tiếng Nhật (từ đầu → N3)**.
-> Cập nhật: 13/11/2026. Các con số về kỳ thi phải kiểm tra lại trên trang chính thức trước khi đăng ký (link ở mục 12).
+> Cập nhật: 13/11/2026. Các con số về kỳ thi phải kiểm tra lại trên trang chính thức trước khi đăng ký (link ở mục 13).
 
 ---
 
@@ -415,6 +415,8 @@ Tổng **khoảng 12–15 tháng** từ con số 0 đến N3 nếu đều đặn
 4. **Ngữ pháp:** mỗi điểm có giải thích tiếng Việt, ví dụ có đọc mẫu, lỗi hay sai, và bài tập.
 5. **Phát âm và chữ Hán:** luyện thanh điệu, đoán thanh nhờ Hán Việt, bộ thủ, xem và tập viết nét.
 6. **Ôn thẻ:** lật thẻ, tự chấm 4 mức theo FSRS. Dừng giữa chừng vẫn giữ kết quả và XP các thẻ đã chấm. Khi có từ 3 từ hay làm sai trở lên sẽ hiện nút **"Luyện từ hay làm sai"**; mỗi lần trả lời đúng ngay, từ đó được gỡ bớt khỏi danh sách.
+   - Sau khi lật thẻ có nút **"Đọc thử từ này"**: bấm rồi đọc to, app chấm thanh và âm của từ ngay trên thẻ.
+   - Hết phiên ôn, màn chúc mừng (chuỗi ngày, nhiệm vụ, huy hiệu) hiện đúng; trước đây bước này bị lỗi nên không hiện.
 7. **Luyện nói** (cần Chrome hoặc Edge, có Internet, cho phép micro):
    - **Đọc theo câu:** nghe mẫu (thường hoặc chậm), đọc lại, có thể ẩn chữ.
    - **Shadowing:** app đọc từng câu của một hội thoại hay đoạn văn, bạn nhại lại ngay, app chấm từng câu. Cuối lượt có điểm trung bình và nút luyện lại các câu dưới 80%.
@@ -422,8 +424,10 @@ Tổng **khoảng 12–15 tháng** từ con số 0 đến N3 nếu đều đặn
    - **Cách chấm phát âm:**
      - App dùng bộ nhận dạng giọng nói tiếng Trung của trình duyệt, rồi so **từng âm tiết** với câu mẫu.
      - Chữ xanh là đúng. Chữ vàng là đúng âm nhưng sai thanh (ví dụ 买 mǎi nghe ra mài). Chữ cam là lẫn âm gần giống, kèm mẹo sửa (zh/z, ch/c, sh/s, n/l, an/ang, en/eng, in/ing…). Chữ đỏ là không nghe ra.
-     - Chữ đồng âm (他/她) không bị trừ điểm; âm 儿 cuối từ không bắt buộc.
-     - Trên máy tính, app ghi lại giọng bạn để bấm **"Nghe lại giọng mình"** so với mẫu.
+     - Chữ đồng âm (他/她), 嘛/吗, 两/二 không bị trừ điểm; âm 儿 cuối từ không bắt buộc. Số và giờ được quy đổi trước khi so (3:30 = 三点半 = 三点三十分, 8:15 = 八点一刻).
+     - **Điểm** = số chữ đúng chia cho số chữ của câu: sai thanh được nửa điểm, lẫn âm gần giống được hơn nửa, đọc thừa chữ bị trừ. Đọc dừng giữa chừng thì các chữ chưa đọc ở cuối câu bị tô đỏ đúng vị trí.
+     - **Micro tự dừng:** trên máy tính, app nghe liên tục và tự dừng khi bạn ngừng khoảng 1,5 giây (nhanh hơn nếu đã đọc đủ câu), nên ngập ngừng giữa câu không bị cắt. Trên điện thoại, micro dừng ngay khi bạn ngừng nói, nên đọc liền một hơi.
+     - Trên máy tính, app ghi lại giọng bạn. Bấm **"Nghe lại giọng mình"**, hoặc **"So mẫu với giọng mình"** để nghe giọng mẫu rồi giọng mình liền nhau. Đây là cách tốt nhất để tự sửa thanh, vì bộ nhận dạng hay "đoán giúp" theo ngữ cảnh và có thể bỏ qua lỗi thanh nhỏ.
 8. **Thi thử:**
    - 20 đề HSK3 + 20 đề HSK4 theo định dạng HSK 3.0, có giờ, chấm theo thang 300. **Mỗi lần làm lại, câu hỏi được sinh mới.**
    - Màn tổng kết sau khi nộp bài:
@@ -564,8 +568,13 @@ Thêm vào đó có 3 nhiệm vụ mỗi ngày (+10 XP mỗi nhiệm vụ), chu�
 
 - **Cách hoạt động:** Chrome gửi giọng nói tới dịch vụ nhận dạng giọng nói của Google (AI chuyển giọng thành chữ). App so khớp với câu mẫu theo âm vị và chấm:
   - **Phát âm:** từng từ được tô xanh (chuẩn), vàng (gần đúng), đỏ (sai), xám gạch ngang (bị bỏ sót). Bấm vào từ để xem phiên âm, máy nghe thành gì và cách sửa.
-  - **Đầy đủ:** tỷ lệ từ máy nghe thấy.
+  - **Đầy đủ:** tỷ lệ từ máy nghe thấy (chỉ để xem, không cộng thêm vào tổng).
   - **Trôi chảy:** trên máy tính, app ghi âm để đo tốc độ (từ/phút) và chỗ ngắt dài.
+  - **Tổng điểm** lấy theo điểm phát âm, cộng 15% trôi chảy nếu đo được. Từ bị bỏ sót tính 0, đọc thừa từ bị trừ. Chỉ cần một từ nội dung chưa chuẩn là tổng tối đa 89; lỗi ở từ nhỏ (a, the, to…) thì tối đa 94.
+  - App chỉ chấm theo **kết quả đầu tiên** máy nghe được, không lấy phương án dự phòng "đẹp hơn" của máy, để lỗi không bị che đi.
+  - Số tiền có đơn vị được hiểu đúng dù viết kiểu nào ($2.5 million = 2.5 million dollars).
+  - **Micro tự dừng** trên máy tính khi bạn ngừng khoảng 1,5 giây (nhanh hơn nếu đã đọc đủ câu), nên câu dài có ngập ngừng vẫn không bị cắt.
+- **Ôn thẻ có nút "Đọc thử":** mặt sau mỗi thẻ từ có nút mở khung chấm phát âm riêng cho từ đó, kèm câu ví dụ để thử tiếp.
 - **Lỗi người Việt app nhận ra được:** nuốt âm cuối, mất -s, -ed, /θ/ thành /t/ hoặc /s/, /ð/ thành /d/, /ʃ/ thành /s/, /tʃ/ thành /ʃ/, /v/ thành /b/, /r/–/l/, /n/–/l/, nguyên âm dài ngắn (ship–sheep), /æ/–/e/. Âm hay sai được lưu lại và tô đỏ trong bảng IPA.
 - **4 cách luyện:** Đọc to, Nhại hội thoại (shadowing tự động từng câu Part 3–4), Âm & cặp từ (luyện tai phân biệt), Trả lời câu hỏi (30–60 giây, chấm độ dài, tốc độ, từ nối, bám chủ đề).
 - **AI nhận xét bài nói bằng Claude (tùy chọn):** vào Cài đặt, dán API key Claude của riêng bạn (tạo ở console.anthropic.com, tính phí theo lượt). App sẽ sửa từng lỗi ngữ pháp, chấm 4 tiêu chí và viết lại câu trả lời ở mức B2–C1 giữ ý của bạn. Key chỉ lưu trong trình duyệt; lời nói (dạng chữ) được gửi tới Anthropic. Không có key thì các phần khác vẫn chạy đầy đủ.
@@ -618,7 +627,7 @@ Tính năng của Pawlish được chọn sau khi xem cách các app học ngo�
 
 ### 10.10 Kiểm thử và tạo file giọng đọc (dành cho người cập nhật app)
 
-- **Chạy kiểm thử:** `npm test` trong thư mục app (cần Node 18 trở lên, không cần cài thêm gì). Bộ kiểm thử kiểm tra lịch ôn FSRS, quy đổi điểm TOEIC, so khớp âm, dựng đề thi, tính nhất quán của dữ liệu và toàn bộ quy trình tạo file giọng đọc với máy chủ Azure giả.
+- **Chạy kiểm thử:** `npm test` trong thư mục app (cần Node 18 trở lên, không cần cài thêm gì). Bộ kiểm thử kiểm tra lịch ôn FSRS, quy đổi điểm TOEIC, so khớp âm và cách chấm phát âm (lỗi không bị che, số tiền, đọc thừa, đọc thiếu), dựng đề thi, tính nhất quán của dữ liệu và toàn bộ quy trình tạo file giọng đọc với máy chủ Azure giả.
 - **Kế hoạch file giọng đọc:** `npm run audio:plan` liệt kê số file và số ký tự cần tạo, không gọi dịch vụ. App TOEIC cần khoảng 6.800 file, 170 nghìn ký tự; app tiếng Trung khoảng 3.600 file, 26 nghìn ký tự. Hai app cộng lại còn dưới 500 nghìn ký tự miễn phí mỗi tháng của Azure Speech (gói F0).
 - **Tạo tài khoản Azure Speech:** vào portal.azure.com → Create a resource → Speech → chọn gói **Free F0** → sau khi tạo, mở **Keys and Endpoint**, chép **KEY 1** và **Location/Region** (ví dụ southeastasia).
 - **File khóa (không bao giờ đưa vào repo):** tạo `C:\Users\<tên>\azure-speech.json` nội dung `{"key": "...", "region": "southeastasia"}`.
@@ -638,7 +647,7 @@ Tính năng của Pawlish được chọn sau khi xem cách các app học ngo�
 
 ## 11. Đồng bộ tiến độ giữa nhiều máy (đăng nhập Google)
 
-> Trạng thái ngày 26/11/2026: cả hai app đã có sẵn phần đồng bộ nhưng **chưa bật**. Nút đăng nhập chỉ hiện sau khi tệp `js/config.js` của app có cấu hình Firebase. Đã thử bằng hai máy giả lập; đăng nhập Google và kho dữ liệu thật chưa thử vì chưa có dự án Firebase.
+> Trạng thái ngày 26/11/2026: cả hai app đã có sẵn phần đồng bộ nhưng **chưa bật**. App tiếng Nhật (mục 12) dùng cùng cơ chế, cũng chưa bật. Nút đăng nhập chỉ hiện sau khi tệp `js/config.js` của app có cấu hình Firebase. Đã thử bằng hai máy giả lập; đăng nhập Google và kho dữ liệu thật chưa thử vì chưa có dự án Firebase.
 
 ### 11.1 Cách hoạt động
 
@@ -703,6 +712,7 @@ Cấu hình web của Firebase được phép công khai. Dữ liệu được b
 3. Máy chỉ có dữ liệu thử: xóa tiến độ trong Cài đặt **trước khi** đăng nhập, nếu không dữ liệu thử sẽ được gộp vào dữ liệu thật.
 4. **App TOEIC:** mỗi người đăng nhập bằng tài khoản của mình, cả hai cùng thấy hai hồ sơ.
 5. **App tiếng Trung:** chỉ tài khoản của Huyền Anh được phép. Đăng nhập app nào chỉ có tác dụng cho app đó.
+6. **App tiếng Nhật:** chỉ tài khoản của Quyết Thắng được phép.
 
 ### 11.4 Giới hạn
 
@@ -714,7 +724,91 @@ Cấu hình web của Firebase được phép công khai. Dữ liệu được b
 
 ---
 
-## 12. Nguồn tham khảo
+## 12. Hướng dẫn dùng app tiếng Nhật "Shiba N3" (Quyết Thắng Vũ)
+
+App học tiếng Nhật cho **một người học là Quyết Thắng Vũ**, đi từ **con số 0 (chưa biết kana)** tới **JLPT N3**. Linh vật là chú chó Shiba đeo vòng cổ xanh. Màu chủ đạo xanh chàm, không dùng màu hồng.
+
+> Trạng thái ngày 04/12/2026: app chạy được trên máy, **chưa có repo GitHub và chưa đưa lên mạng**. Mã nguồn nằm trong thư mục `japanese-app/` (có git riêng, chưa commit). Chưa tạo audio Azure nên app đang dùng giọng đọc tiếng Nhật của trình duyệt.
+
+### 12.1 Mở app
+
+- **Hiện tại:** mở `japanese-app/index.html` bằng Chrome hoặc Edge. Mở từ file:// thì app chạy đủ, chỉ không cài được thành app và không chạy offline.
+- **Khi đã có repo và GitHub Pages:** mở địa chỉ Pages bằng Chrome, bấm **Cài đặt** ở cuối thanh địa chỉ để có biểu tượng Shiba trên màn hình. Điện thoại chọn "Thêm vào màn hình chính".
+- **Lần đầu mở:** nhập tên (mặc định "Quyết Thắng Vũ"), bấm **Bắt đầu học**. Đã học trên máy khác thì bấm **Đăng nhập Google** (chỉ hiện khi đã bật đồng bộ, xem mục 11).
+- **Nếu không có tiếng đọc:**
+  - Windows: Cài đặt → Thời gian & ngôn ngữ → Giọng nói → Thêm giọng → Tiếng Nhật. Edge có giọng Nanami và Keita nghe tự nhiên nhất.
+  - Android: Cài đặt → Chuyển văn bản thành giọng nói → Google → tải tiếng Nhật.
+  - iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Nhật.
+- **Cần Internet** cho: hoạt hình thứ tự nét (dữ liệu KanjiVG), nhận dạng giọng nói, phông chữ đẹp. Phần còn lại chạy không cần mạng.
+
+### 12.2 Lộ trình 4 chặng
+
+| Chặng | Nội dung | Số bài |
+|---|---|---|
+| 0 · Hiragana & Katakana | 22 nhóm chữ theo hàng, mỗi chữ có mẹo hình ảnh, chữ Hán gốc và Hán Việt, thứ tự nét, từ ví dụ chỉ dùng chữ đã học | 26 |
+| 1 · N5 | từ theo chủ đề, kanji N5, ngữ pháp N5 | 143 |
+| 2 · N4 | từ, kanji, ngữ pháp N4 | 159 |
+| 3 · N3 | từ, kanji, ngữ pháp N3 | 310 |
+
+- **Bài từ vựng:** học thẻ mới (có furigana, romaji, Hán Việt, emoji, câu ví dụ có đọc mẫu), rồi luyện trộn: chọn nghĩa, chọn từ tiếng Nhật, chọn cách đọc, nghe chọn từ, gõ romaji, điền từ vào câu, ghép cặp, **xếp thành câu tiếng Nhật**, **đọc to** (app chấm, cần 70%, thử 3 lần).
+- **Bài kanji:** học chữ qua âm Hán Việt và âm On/Kun, xem thứ tự nét, rồi đọc các từ chứa chữ đó.
+- **Bài ngữ pháp:** mẫu câu, giải thích tiếng Việt, ví dụ có đọc mẫu, lưu ý hay sai, bài tập điền chỗ trống.
+- **Kiểm tra:** cứ vài bài có một bài kiểm tra nhỏ 20 câu (đạt 70%, chặng kana cần 80%); cuối chặng có bài thi 30 câu. Đã biết trước thì làm **kiểm tra vượt cấp** (30 câu, đạt 85%) để mở luôn chặng sau.
+- Muốn học tự do không theo thứ tự: Cài đặt → **Mở khóa tất cả bài**.
+
+### 12.3 Các trang khác
+
+- **Trang chủ:** việc nên làm hôm nay (ôn thẻ đến hạn → bài tiếp theo), thẻ chuỗi ngày có thẻ đóng băng, 3 nhiệm vụ mỗi ngày, mục tiêu XP. Ba nút trên thanh đầu (ngọn lửa, ngôi sao, vòng phần trăm) mở chuỗi ngày, cấp độ và mục tiêu hôm nay.
+- **Ôn thẻ:** từ, kanji và kana chung một lịch FSRS, tự chấm 4 mức. Có nút **Luyện mục hay làm sai** và luyện ngẫu nhiên các mục đã học.
+- **Thi thử JLPT:** 10 đề cho mỗi cấp N5, N4, N3, đúng cấu trúc đề thật.
+  - Đề N3 đủ 102 câu trong 140 phút. Từ vựng có 5 dạng: đọc kanji, viết kanji, điền từ, **gần nghĩa**, **cách dùng từ**. Ngữ pháp có 3 dạng: điền, sắp xếp ★, điền vào đoạn văn. Đọc hiểu có 4 dạng: đoạn ngắn, trung bình, dài, tìm thông tin. Nghe hiểu có 5 dạng: chọn việc cần làm, ý chính, nội dung chính, câu nói theo tình huống, đáp nhanh.
+  - Chế độ **Thi thật**: mỗi bài nghe tối đa 2 lượt, câu hỏi nghe chỉ có trong audio. Chế độ **Luyện tập**: nghe không giới hạn, có hiện câu hỏi. Có thêm **đề rút gọn** khoảng một nửa số câu và thời gian.
+  - Chấm theo thang 180 như JLPT. Mức đỗ: N5 80, N4 90, N3 95. N3 còn cần mỗi phần (kiến thức ngôn ngữ, đọc, nghe) từ 19 điểm.
+  - Mỗi lần làm lại, câu hỏi được trộn và sinh mới. Xem lại từng câu có lời dịch và giải thích. Có mục **luyện nhanh 8 câu** theo từng dạng.
+- **Khám phá:** Hiragana & Katakana (bảng chữ, chữ dễ nhầm), Kanji (tra theo cấp, Hán Việt, nét), Ngữ pháp, Kho từ vựng (tìm theo tiếng Nhật, romaji, Hán Việt hoặc tiếng Việt; tự thêm từ), Luyện nói, Tiến độ, Phương pháp học, Cài đặt.
+- **Luyện nói** (cần Chrome hoặc Edge, có Internet, cho phép micro): **Đọc to** câu ví dụ, **Shadowing** từng câu của hội thoại nghe (giọng nam và nữ), **Tự nói** theo đề có câu trả lời mẫu.
+  - **Cách chấm:** máy trả về chữ có cả kanji. App đổi lại toàn bộ ra kana (dựa vào cách đọc trong câu mẫu, kho từ của app và cách đọc on/kun của kanji; số như 6時, 800円, 3つ cũng được đổi đúng), rồi so **từng nhịp (mora)** với câu mẫu. Vì vậy máy viết 朝御飯 hay 朝ご飯, 熱い hay 暑い đều không bị trừ điểm.
+  - Mỗi phần của câu được tô xanh (đúng), cam (gần đúng) hoặc đỏ (sai), phía trên có furigana, phía dưới là âm app nghe được.
+  - App nhận ra và nhắc riêng các lỗi hay gặp của người Việt: **thiếu hoặc thừa trường âm** (おばあさん và おばさん), **thiếu hoặc thừa âm ngắt っ** (きって và きて), **ん bị nuốt**, **âm ghép ゃゅょ** (びょういん và びよういん), **âm trong và âm đục** (か/が, た/だ), **つ thành す/ちゅ**, **ざ thành じゃ**, し/す/ち, ふ, hàng ら.
+  - **Điểm** = số nhịp đúng chia cho số nhịp của câu; lỗi gần đúng được nửa điểm, đọc thừa bị trừ (thừa trường âm hoặc っ trừ cả một nhịp). Từ ngắn (tới 6 nhịp) mà sai bất kỳ nhịp nào thì tối đa 65%, vì sai một nhịp đã thành từ khác.
+  - **Micro tự dừng** trên máy tính khi bạn ngừng khoảng 1,5 giây (nhanh hơn nếu đã đọc đủ câu). Trên điện thoại micro dừng ngay khi ngừng nói.
+  - Trên máy tính có nút **"So mẫu với giọng mình"** để nghe giọng mẫu rồi giọng mình liền nhau. App chưa chấm được **trọng âm cao thấp** (pitch accent), nên hãy dùng nút này để tự so ngữ điệu.
+  - **Tự nói** chấm 4 tiêu chí: độ dài (tính theo nhịp), thể lịch sự です/ます, đúng chủ đề (so theo kana nên viết kiểu nào cũng nhận), tốc độ (từ 140 nhịp/phút; người Nhật nói khoảng 300–400).
+- **Ôn thẻ:** sau khi lật thẻ từ vựng có nút **"Đọc thử từ này"** để chấm phát âm ngay trên thẻ.
+
+### 12.4 Cài đặt nên biết
+
+- **Furigana:** *Luôn hiện* khi mới học; *Ẩn với kanji đã học* khi đã thuộc nhiều kanji để tự luyện đọc; *Ẩn hết* khi luyện đề.
+- **Romaji:** nên tắt khi đã thuộc kana. Romaji của câu được tách theo cụm và đọc trợ từ đúng như khi nói (は → wa, へ → e, を → o).
+- **Hán Việt**, tự đọc từ khi hiện thẻ, tốc độ và giọng đọc, chế độ sáng tối, hiệu ứng ăn mừng đều bật tắt được.
+- **Sao lưu:** Cài đặt → Xuất / Nhập tiến độ. Tiến độ lưu trong trình duyệt, bản mở từ file:// và bản online lưu riêng.
+
+### 12.5 Nội dung có trong app
+
+| Hạng mục | N5 | N4 | N3 |
+|---|---|---|---|
+| Từ vựng (kana, Hán Việt, nghĩa, từ loại, emoji) | 657 | 541 | 870 |
+| Kanji (âm On, Kun, Hán Việt, nghĩa) | 106 | 175 | 755 |
+| Điểm ngữ pháp | 36 | 48 | 56 |
+| Câu ví dụ có dịch | 528 | 587 | 901 |
+| Bài đọc | 11 | 16 | 20 |
+| Bài nghe | 47 | 52 | 57 |
+
+- 210 chữ kana (hiragana, katakana, âm đục, âm ghép, âm mượn) chia 22 nhóm.
+- Gần như mọi từ đều có câu ví dụ: N3 870/870, N4 540/541, N5 651/657.
+- Đề thi có ngân hàng riêng cho dạng **gần nghĩa** (12 câu N5, 12 câu N4, 16 câu N3) và **cách dùng từ** (12 câu N4, 15 câu N3).
+- **Chưa đủ so với đề cương N3:** đề cương thường nói khoảng 3.700 từ, app có khoảng 2.070 từ thường gặp nhất. Phần còn lại nên học thêm qua đọc (NHK News Web Easy) và sách luyện đề.
+
+### 12.6 Audio giọng chuẩn (chưa tạo)
+
+- App đã có công cụ tạo sẵn file mp3 bằng Azure Speech: giọng nữ **Nanami** và giọng nam **Keita**. Kanji được gửi kèm furigana để giọng đọc không đọc sai (ví dụ 今日 luôn đọc きょう).
+- Kế hoạch hiện có **5.309 đoạn**, khoảng **89.000 ký tự**, nằm trong gói miễn phí 500.000 ký tự/tháng.
+- Lệnh xem trước (không tốn ký tự): `npm run audio:plan`. Lệnh tạo: `npm run audio`. Khóa Azure đọc từ `C:\Users\ThangVq\azure-speech.json`, không nằm trong repo.
+- Khi có thư mục `audio/`, Cài đặt hiện thêm công tắc **Dùng giọng chuẩn có sẵn**.
+
+---
+
+## 13. Nguồn tham khảo
 
 **Kỳ thi**
 - Chinese Testing International: https://www.chinesetest.cn (HSK, HSK 3.0, đề mẫu)

@@ -156,8 +156,11 @@ const Speech = (() => {
       r.lang = 'zh-CN';
       r.interimResults = true;
       r.maxAlternatives = 3;
-      r.continuous = !!opts.continuous;
-      let finals = [], alts = [], interim = '', err = null;
+      const auto = !!opts.auto && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      r.continuous = !!opts.continuous || auto;
+      let finals = [], alts = [], interim = '', err = null, quiet = null, wait = null, cap = null;
+      const halt = () => { if (rec === r) try { r.stop(); } catch (e) {} };
+      if (auto) wait = setTimeout(halt, 8000);
       r.onresult = e => {
         finals = []; interim = '';
         for (let i = 0; i < e.results.length; i++) {
@@ -165,10 +168,13 @@ const Speech = (() => {
           if (res.isFinal) { finals.push(res[0].transcript); alts = [...res].map(a => a.transcript); }
           else interim += res[0].transcript;
         }
-        opts.onInterim && opts.onInterim(finals.join('') + interim);
+        const said = finals.join('') + interim;
+        opts.onInterim && opts.onInterim(said);
+        if (auto) { clearTimeout(wait); clearTimeout(quiet); quiet = setTimeout(halt, opts.enough && opts.enough(said) ? 700 : 1700); }
       };
       r.onerror = e => { err = e.error || 'error'; };
       r.onend = async () => {
+        clearTimeout(quiet); clearTimeout(wait); clearTimeout(cap);
         const secs = (Date.now() - t0) / 1000;
         let audio = null;
         if (mr) audio = await new Promise(res => {
@@ -181,7 +187,7 @@ const Speech = (() => {
         resolve({ text, alts: alts.length ? alts : (text ? [text] : []), audio, secs });
       };
       try { r.start(); } catch (e) { if (mr && mr.state !== 'inactive') mr.stop(); return reject(e); }
-      if (opts.maxMs) setTimeout(() => { if (rec === r) try { r.stop(); } catch (e) {} }, opts.maxMs);
+      if (opts.maxMs) cap = setTimeout(halt, opts.maxMs);
     });
   }
   function stopListen() { try { rec && rec.stop(); } catch (e) {} }

@@ -644,6 +644,7 @@ h2{font-weight:650;letter-spacing:-.01em}
 .result-wrap .stat{text-align:center}
 
 .grade-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:470px;margin:16px auto 0}
+.review-say{max-width:470px;margin:12px auto 0;display:flex;flex-direction:column;align-items:center}
 .grade{
   border:none;cursor:pointer;border-radius:12px;padding:10px 4px;color:#fff;font-weight:600;font-size:14px;
   display:flex;flex-direction:column;align-items:center;gap:2px;

@@ -30,7 +30,7 @@ const Pron = (() => {
     [['un', 'ong'], 'un đọc "uân", ong đọc "ung"'],
     [['e', 'ei'], 'e đọc gần "ưa", ei đọc gần "ây"']
   ];
-  const EQUIV = { '两': '二' };
+  const EQUIV = { '两': '二', '嘛': '吗' };
 
   const split = U.splitPy;
   function numZh(str) {
@@ -102,8 +102,17 @@ const Pron = (() => {
     return 'miss';
   }
   const COST = { ok: 0, tone: 0.45, near: 0.55, miss: 1 };
+  function adaptTime(t, x) {
+    t = numZh(t); x = numZh(x);
+    if (/点半/.test(t)) x = x.replace(/点三十分?/g, '点半');
+    if (/点三十/.test(t)) x = x.replace(/点半/g, /点三十分/.test(t) ? '点三十分' : '点三十');
+    if (/点一刻/.test(t)) x = x.replace(/点十五分?/g, '点一刻');
+    if (/点三刻/.test(t)) x = x.replace(/点四十五分?/g, '点三刻');
+    if (/点[零一二三四五六七八九十]+分/.test(t)) x = x.replace(/点([零一二三四五六七八九十]+)分?/g, '点$1分');
+    return x;
+  }
   function check(target, heard) {
-    const T = syls(target), H = syls(heard);
+    const T = syls(target), H = syls(adaptTime(target, heard));
     const m = T.length, n = H.length;
     const dp = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => (i ? i : j)));
     for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
@@ -113,12 +122,12 @@ const Pron = (() => {
     const erDrop = () => items.forEach(x => { if (x.opt && x.st === 'miss' && !x.heard) x.st = 'ok'; });
     let extra = 0, i = m, j = n;
     while (i > 0 || j > 0) {
-      if (i > 0 && j > 0 && Math.abs(dp[i][j] - (dp[i - 1][j - 1] + COST[rel(T[i - 1], H[j - 1])])) < 1e-9) {
+      if (i > 0 && Math.abs(dp[i][j] - (dp[i - 1][j] + 1)) < 1e-9) { i--; }
+      else if (i > 0 && j > 0 && Math.abs(dp[i][j] - (dp[i - 1][j - 1] + COST[rel(T[i - 1], H[j - 1])])) < 1e-9) {
         const r = rel(T[i - 1], H[j - 1]);
         items[i - 1].st = r; items[i - 1].heard = H[j - 1];
         i--; j--;
-      } else if (i > 0 && Math.abs(dp[i][j] - (dp[i - 1][j] + 1)) < 1e-9) { i--; }
-      else { extra++; j--; }
+      } else { extra++; j--; }
     }
     erDrop();
     const W = { ok: 1, tone: 0.5, near: 0.55, miss: 0 };
@@ -156,7 +165,8 @@ const Pron = (() => {
         h('div.pron-meta',
           h('span', h('i.dot.ok'), `Âm đúng ${res.soundOk}/${res.n}`),
           h('span', h('i.dot.tone'), `Thanh đúng ${res.toneOk}/${res.n}`),
-          opts.audio ? h('button.btn.ghost.sm', { onclick: () => playBlob(opts.audio) }, Icon.svg('volume'), ' Nghe lại giọng mình') : null)),
+          opts.audio ? h('button.btn.ghost.sm', { onclick: () => playBlob(opts.audio) }, Icon.svg('volume'), ' Nghe lại giọng mình') : null,
+          opts.audio && opts.play ? h('button.btn.ghost.sm', { onclick: async () => { Speech.stop(); await opts.play(); await U.sleep(300); playBlob(opts.audio); } }, Icon.svg('volume'), ' So mẫu với giọng mình') : null)),
       chars,
       list.length ? h('ul.pron-tips', list.map(([k, el]) => h('li.' + k, el))) : h('div.pron-good', 'Không có chữ nào bị lệch âm hay thanh.'),
       opts.compact ? null : h('div.pron-heard', 'App nghe được: ', h('span.zh', res.heardText || '…')));
@@ -166,9 +176,10 @@ const Pron = (() => {
     Speech.stop();
     if (player) player.pause();
     player = new Audio(url);
-    player.play().catch(() => {});
+    return new Promise(res => { player.onended = res; player.onerror = res; player.play().catch(res); });
   }
   const enabled = () => Speech.canListen() && Store.settings().speakEx !== false && !(Store.settings().speakOff > Date.now());
+  const enough = target => { const n = syls(target).length; return t => syls(t).length >= n; };
 
   function mic(opts) {
     const out = h('div.pron-out');
@@ -182,19 +193,24 @@ const Pron = (() => {
       busy = true;
       Speech.stop();
       btn.classList.add('rec');
-      hint.textContent = opts.continuous ? 'Đang nghe… nói xong bấm micro lần nữa' : 'Đang nghe… nói xong sẽ tự dừng';
+      hint.textContent = opts.continuous ? 'Đang nghe… nói xong bấm micro lần nữa' : 'Đang nghe… đọc hết câu, ngừng một chút app sẽ tự chấm';
       clear(out);
       opts.onStart && opts.onStart();
+      const tgt = opts.custom ? '' : (typeof opts.target === 'function' ? opts.target() : opts.target);
       try {
-        const r = await Speech.listen({ continuous: !!opts.continuous, record: true, onInterim: t => { hint.textContent = t; } });
+        const r = await Speech.listen({
+          continuous: !!opts.continuous, auto: !opts.continuous, record: true,
+          maxMs: opts.continuous ? 0 : Math.min(30000, 6000 + syls(tgt).length * 600),
+          enough: tgt ? enough(tgt) : null,
+          onInterim: t => { hint.textContent = t; }
+        });
         btn.classList.remove('rec'); busy = false;
         hint.textContent = opts.again || 'Bấm micro để thử lại';
         if (!r.text) { out.appendChild(h('div.pron-none', 'Chưa nghe thấy gì. Kiểm tra micro, nói to và gần hơn một chút.')); opts.onNone && opts.onNone(); return; }
         if (opts.custom) { opts.custom(r, out); return; }
-        const target = typeof opts.target === 'function' ? opts.target() : opts.target;
-        const res = check(target, r.text);
+        const res = check(tgt, r.text);
         res.audio = r.audio;
-        out.appendChild(view(res, { audio: r.audio, compact: opts.compact }));
+        out.appendChild(view(res, { audio: r.audio, compact: opts.compact, play: opts.play || (() => Speech.speak(tgt)) }));
         Store.P().stats.speak++;
         if (res.score >= 0.8) Store.bump('speakOk');
         Store.save();
@@ -241,5 +257,5 @@ const Pron = (() => {
       h('div.pyl.small', D.pinyin(r.text)));
   }
 
-  return { syls, check, view, mic, enabled, answerCheck, answerView, playBlob, numZh, split };
+  return { syls, check, view, mic, enabled, enough, answerCheck, answerView, playBlob, numZh, split };
 })();
